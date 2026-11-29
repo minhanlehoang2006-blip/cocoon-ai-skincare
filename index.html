@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COCOON AI SKINCARE</title>
+<style>
+:root {
+  --green:#315b43;
+  --light:#edf2e9;
+  --cream:#faf8f1;
+  --dark:#24352b;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial, sans-serif;
+  color:var(--dark);
+  background:var(--cream);
+}
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 7%;
+  background:#fff;
+  position:sticky;
+  top:0;
+  z-index:10;
+  box-shadow:0 2px 12px #0000000a;
+}
+.logo {
+  color:var(--green);
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+nav {display:flex;align-items:center;gap:22px}
+nav a {
+  color:var(--dark);
+  text-decoration:none;
+  font-size:14px;
+}
+button {
+  border:0;
+  cursor:pointer;
+  border-radius:30px;
+  padding:13px 22px;
+  font-weight:700;
+  background:var(--green);
+  color:white;
+}
+button:hover {opacity:.88}
+.lang {
+  background:var(--light);
+  color:var(--green);
+}
+.hero {
+  padding:90px 8%;
+  min-height:510px;
+  display:flex;
+  align-items:center;
+  background:linear-gradient(110deg,#edf2e9,#f8f5e9);
+}
+.hero-content {max-width:680px}
+.eyebrow {
+  color:var(--green);
+  letter-spacing:3px;
+  font-size:12px;
+  font-weight:bold;
+}
+h1 {
+  font-family:Georgia,serif;
+  font-size:clamp(40px,6vw,68px);
+  line-height:1.12;
+  font-weight:normal;
+  margin:20px 0;
+}
+.hero p {
+  line-height:1.8;
+  color:#647166;
+  max-width:520px;
+}
+.section {
+  padding:75px 8%;
+  text-align:center;
+}
+.section h2 {
+  font-family:Georgia,serif;
+  font-size:36px;
+  font-weight:normal;
+}
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  margin-top:35px;
+}
+.card {
+  background:white;
+  border-radius:18px;
+  padding:30px 22px;
+  text-align:left;
+  box-shadow:0 5px 25px #00000008;
+}
+.card .number {
+  font-size:30px;
+  color:#91a78f;
+}
+.card h3 {color:var(--green)}
+.card p {line-height:1.7;color:#6c786e}
+#quiz {
+  background:var(--light);
+  text-align:left;
+}
+.quiz-box {
+  max-width:680px;
+  margin:30px auto 0;
+  background:white;
+  padding:30px;
+  border-radius:20px;
+}
+.question {margin:25px 0}
+.question label {
+  display:block;
+  font-weight:bold;
+  margin-bottom:12px;
+}
+select {
+  width:100%;
+  padding:14px;
+  border:1px solid #d9e1d7;
+  border-radius:10px;
+  background:white;
+  font-size:15px;
+}
+.result {
+  display:none;
+  margin-top:25px;
+  padding:20px;
+  background:var(--light);
+  border-radius:14px;
+  line-height:1.7;
+}
+footer {
+  background:var(--green);
+  color:white;
+  text-align:center;
+  padding:35px 15px;
+  line-height:1.8;
+}
+@media(max-width:700px) {
+  header {padding:16px 5%}
+  nav {gap:10px}
+  nav a {display:none}
+  .hero {padding:65px 7%;min-height:430px}
+  .cards {grid-template-columns:1fr}
+  .section {padding:55px 6%}
+  .quiz-box {padding:22px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">COCOON.</div>
+  <nav>
+    <a href="#home" data-vi="Trang chủ" data-en="Home">Trang chủ</a>
+    <a href="#about" data-vi="Giới thiệu" data-en="About">Giới thiệu</a>
+    <a href="#quiz" data-vi="Phân tích da" data-en="Skin analysis">Phân tích da</a>
+    <button class="lang" onclick="toggleLanguage()">EN</button>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">YOUR SKIN, YOUR NATURE</div>
+    <h1 data-vi="Thấu hiểu làn da. Chăm sóc theo cách của bạn."
+        data-en="Understand your skin. Care in your own way.">
+      Thấu hiểu làn da. Chăm sóc theo cách của bạn.
+    </h1>
+    <p data-vi="Khám phá loại da, tìm hiểu những vấn đề da thường gặp và nhận gợi ý chăm sóc da phù hợp cùng Cocoon AI SkinCare."
+       data-en="Discover your skin type, explore common skin concerns and receive personalized skincare guidance with Cocoon AI SkinCare.">
+      Khám phá loại da, tìm hiểu những vấn đề da thường gặp và nhận gợi ý chăm sóc da phù hợp cùng Cocoon AI SkinCare.
+    </p>
+    <button onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})"
+      data-vi="BẮT ĐẦU KHÁM PHÁ →" data-en="DISCOVER YOUR SKIN →">
+      BẮT ĐẦU KHÁM PHÁ →
+    </button>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="eyebrow">COCOON AI SKINCARE</div>
+  <h2 data-vi="Chăm sóc da bắt đầu từ sự thấu hiểu"
+      data-en="Skincare begins with understanding">
+    Chăm sóc da bắt đầu từ sự thấu hiểu
+  </h2>
+  <div class="cards">
+    <div class="card">
+      <div class="number">01</div>
+      <h3 data-vi="Khám phá loại da" data-en="Discover your skin type">Khám phá loại da</h3>
+      <p data-vi="Tìm hiểu đặc điểm làn da thông qua những câu hỏi đơn giản."
+         data-en="Understand your skin through simple questions.">
+        Tìm hiểu đặc điểm làn da thông qua những câu hỏi đơn giản.
+      </p>
+    </div>
+    <div class="card">
+      <div class="number">02</div>
+      <h3 data-vi="Tìm hiểu vấn đề da" data-en="Explore skin concerns">Tìm hiểu vấn đề da</h3>
+      <p data-vi="Ghi nhận những vấn đề bạn quan tâm như dầu, khô, mụn và thâm."
+         data-en="Explore concerns such as oiliness, dryness, acne and dark spots.">
+        Ghi nhận những vấn đề bạn quan tâm như dầu, khô, mụn và thâm.
+      </p>
+    </div>
+    <div class="card">
+      <div class="number">03</div>
+      <h3 data-vi="Xây dựng routine" data-en="Build your routine">Xây dựng routine</h3>
+      <p data-vi="Định hướng chu trình chăm sóc da sáng và tối phù hợp với nhu cầu."
+         data-en="Get guidance for a morning and evening skincare routine.">
+        Định hướng chu trình chăm sóc da sáng và tối phù hợp với nhu cầu.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="quiz">
+  <div class="eyebrow">SKIN DISCOVERY</div>
+  <h2 data-vi="Khám phá làn da của bạn"
+      data-en="Discover your skin">
+    Khám phá làn da của bạn
+  </h2>
+  <p data-vi="Trả lời một vài câu hỏi để nhận đánh giá sơ bộ."
+     data-en="Answer a few questions to receive an initial assessment.">
+    Trả lời một vài câu hỏi để nhận đánh giá sơ bộ.
+  </p>
+
+  <div class="quiz-box">
+    <div class="question">
+      <label data-vi="1. Sau khi rửa mặt, da bạn thường cảm thấy thế nào?"
+             data-en="1. How does your skin feel after cleansing?">
+        1. Sau khi rửa mặt, da bạn thường cảm thấy thế nào?
+      </label>
+      <select id="q1">
+        <option value="dry">Khô, căng hoặc khó chịu</option>
+        <option value="normal">Thoải mái, không quá khô hay dầu</option>
+        <option value="oily">Nhanh đổ dầu</option>
+      </select>
+    </div>
+
+    <div class="question">
+      <label data-vi="2. Vùng chữ T (trán, mũi, cằm) của bạn?"
+             data-en="2. How is your T-zone (forehead, nose, chin)?">
+        2. Vùng chữ T (trán, mũi, cằm) của bạn?
+      </label>
+      <select id="q2">
+        <option value="oily">Thường xuyên bóng dầu</option>
+        <option value="normal">Ít dầu hoặc bình thường</option>
+        <option value="dry">Khô hoặc bong tróc</option>
+      </select>
+    </div>
+
+    <div class="question">
+      <label data-vi="3. Hai bên má của bạn?"
+             data-en="3. How are your cheeks?">
+        3. Hai bên má của bạn?
+      </label>
+      <select id="q3">
+        <option value="normal">Bình thường</option>
+        <option value="dry">Khô hoặc căng</option>
+        <option value="oily">Dầu hoặc bóng nhờn</option>
+      </select>
+    </div>
+
+    <div class="question">
+      <label data-vi="4. Da bạn có dễ bị kích ứng không?"
+             data-en="4. Is your skin easily irritated?">
+        4. Da bạn có dễ bị kích ứng không?
+      </label>
+      <select id="q4">
+        <option value="no">Không thường xuyên</option>
+        <option value="yes">Có, khá thường xuyên</option>
+        <option value="unsure">Không chắc chắn</option>
+      </select>
+    </div>
+
+    <button onclick="analyze()" data-vi="XEM KẾT QUẢ" data-en="SEE MY RESULTS">XEM KẾT QUẢ</button>
+    <div class="result" id="result" aria-live="polite"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <strong>COCOON AI SKINCARE</strong><br>
+  Your Skin, Your Nature.<br>
+  <small>AI skincare guidance – Not a medical diagnosis.</small>
+</footer>
+
+<script>
+let language = "vi";
+
+function toggleLanguage() {
+  language = language === "vi" ? "en" : "vi";
+  document.documentElement.lang = language;
+  document.querySelectorAll("[data-vi]").forEach(el => {
+    el.textContent = el.getAttribute("data-" + language);
+  });
+  document.querySelector(".lang").textContent =
+    language === "vi" ? "EN" : "VI";
+  document.getElementById("result").style.display = "none";
+}
+
+function analyze() {
+  const answers = [
+    document.getElementById("q1").value,
+    document.getElementById("q2").value,
+    document.getElementById("q3").value
+  ];
+
+  let oily = answers.filter(x => x === "oily").length;
+  let dry = answers.filter(x => x === "dry").length;
+  let type;
+
+  if (oily >= 2 && dry >= 1) {
+    type = language === "vi" ? "Da hỗn hợp" : "Combination skin";
+  } else if (oily >= 2) {
+    type = language === "vi" ? "Da dầu" : "Oily skin";
+  } else if (dry >= 2) {
+    type = language === "vi" ? "Da khô" : "Dry skin";
+  } else {
+    type = language === "vi" ? "Da thường hoặc chưa xác định rõ" : "Normal or undetermined skin";
+  }
+
+  const sensitivity = document.getElementById("q4").value;
+  let sensitivityText = sensitivity === "yes"
+    ? (language === "vi" ? "Bạn cho biết da dễ kích ứng." : "You report easily irritated skin.")
+    : sensitivity === "no"
+    ? (language === "vi" ? "Bạn ít gặp tình trạng kích ứng." : "You report little irritation.")
+    : (language === "vi" ? "Mức độ nhạy cảm chưa rõ." : "Sensitivity is unclear.");
+
+  const title = language === "vi" ? "Kết quả đánh giá sơ bộ" : "Your initial assessment";
+  const note = language === "vi"
+    ? "Đây là kết quả tham khảo dựa trên câu trả lời, không phải chẩn đoán da liễu."
+    : "This is a questionnaire-based guide, not a dermatological diagnosis.";
+
+  const result = document.getElementById("result");
+  result.innerHTML = "<strong>" + title + "</strong><br>" +
+    (language === "vi" ? "Loại da dự đoán: " : "Estimated skin type: ") +
+    "<strong>" + type + "</strong><br>" + sensitivityText +
+    "<p>" + note + "</p>";
+  result.style.display = "block";
+}
+</script>
+</body>
+</html>
